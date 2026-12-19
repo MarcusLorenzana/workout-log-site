@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IronStack Fitness Guidance &amp; Safety</title>
+  <meta name="description" content="Understand the limits of IronStack training suggestions, routines and strength estimates." />
+  <link rel="icon" href="../assets/logo.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TCNGLDQZV8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-TCNGLDQZV8');
+  </script>
+  <style>
+    :root {
+      --bg-0: #F4F7FB;
+      --bg-1: #DBEAFE;
+      --bg-2: #FFFFFF;
+      --panel: rgba(255, 255, 255, 0.9);
+      --panel-strong: rgba(219, 234, 254, 0.92);
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #2B5ED2;
+      --accent-2: #4C79D9;
+      --line: rgba(148, 163, 184, 0.35);
+      --shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(43, 94, 210, 0.18), transparent 60%),
+        radial-gradient(700px 380px at 85% 0%, rgba(15, 118, 110, 0.18), transparent 60%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1) 45%, var(--bg-2) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      position: relative;
+      padding: 28px 24px 60px;
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto 32px;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    .logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease, border 0.2s ease;
+    }
+    button.pill {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    .pill i {
+      flex-shrink: 0;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-left: auto;
+    }
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+    }
+    .menu-toggle-lines {
+      display: grid;
+      gap: 4px;
+    }
+    .menu-toggle-lines span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .pill:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 23, 42, 0.4);
+    }
+    .header {
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+    .header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 10px;
+    }
+    .header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      line-height: 1.75;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+    }
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+    .list {
+      margin: 0 0 18px 18px;
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1100px;
+      margin: 60px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    @media (max-width: 720px) {
+      .nav {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .menu-toggle { display: inline-flex; }
+      .nav-actions {
+        display: none;
+        order: 3;
+        margin-left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+      }
+      .nav-actions.is-open { display: flex; }
+      .nav-controls { margin-left: auto; }
+      .nav-actions .pill {
+        width: 100%;
+        justify-content: center;
+      }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="page">
+    <nav class="nav">
+      <a class="logo" href="../">
+        <span class="logo-mark"><img src="../assets/logo.png" alt="IronStack logo" data-i18n-alt="logoAlt" /></span>
+        <span>IronStack</span>
+      </a>
+      <div class="nav-actions" id="nav-actions">
+        <a class="pill" href="../" data-i18n="backHome">Back to home</a>
+        <a class="pill" href="https://www.reddit.com/r/IronStackApp/" target="_blank" rel="noopener noreferrer" data-i18n="navCommunity">Community</a>
+        <a class="pill" href="../support/" data-i18n="navSupport">Support</a>
+      </div>
+      <div class="nav-controls">
+        <button class="pill" id="lang-toggle" type="button" aria-label="Switch language">Español</button>
+        <button
+          class="pill menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-controls="nav-actions"
+          aria-expanded="false"
+        >
+          <span class="sr-only">Menu</span>
+          <span class="menu-toggle-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+    <header class="header">
+      <h1 data-i18n="guidanceTitle">Fitness guidance &amp; safety</h1>
+      <p data-i18n="guidanceSubtitle">Understand the limits of training suggestions and stay in control of your workouts.</p>
+      <p data-i18n="lastUpdated">Last updated: December 19, 2026</p>
+    </header>
+    <section class="card" aria-labelledby="guidance-scope">
+      <h2 id="guidance-scope" data-i18n="scopeTitle">General fitness information</h2>
+      <p data-i18n="scopeBody">IronStack provides workout logging tools and general fitness information. This includes exercise information, saved and AI-generated routines, Training Insights, strength estimates, and optional set targets. These features do not provide medical advice, diagnosis or treatment, or replace individualized guidance from a qualified health or fitness professional.</p>
+      <h2 data-i18n="limitsTitle">Suggestions and estimates have limits</h2>
+      <p data-i18n="limitsBody">Suggestions depend on your recorded data and may be incomplete, inaccurate or unsuitable for your situation. Logged performance and estimated strength do not establish what you can safely lift today. The app cannot observe your technique or assess your fatigue, injuries, health conditions or readiness. Even when you provide preferences or limitations, use your own judgment and appropriate professional guidance.</p>
+      <h2 data-i18n="controlTitle">You choose what to apply</h2>
+      <p data-i18n="controlBody">Training suggestions are optional. Review each proposed change, and accept, modify or decline it based on your ability, current condition and goals. Do not treat a personal record, plateau observation, or suggested load or repetition target as an instruction to push through pain or override professional advice.</p>
+      <h2 data-i18n="safetyTitle">Exercise involves risk</h2>
+      <p data-i18n="safetyBody">Physical activity can cause injury. Choose movements, loads and repetitions appropriate to your ability and current condition. Stop if you experience pain or concerning symptoms, and seek appropriate professional advice. If you have a health concern or are unsure what is suitable, consult a qualified professional before changing your training.</p>
+      <h2 data-i18n="resultsTitle">No guaranteed outcome</h2>
+      <p data-i18n="resultsBody">IronStack does not guarantee the accuracy or suitability of a particular suggestion, progress, performance, or prevention of injury. Progression ideas and numerical estimates are information to review, not promises of results or safety.</p>
+      <h2 data-i18n="contactTitle">Questions about the app</h2>
+      <p data-i18n="contactBody">For questions about app behavior or to report a problem with a suggestion, contact support. For personal health or exercise-suitability questions, consult an appropriate professional.</p>
+      <p><a class="pill" href="../support/" data-i18n="navSupport">Support</a></p>
+    </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footerRights">&copy; 2026 IronStack. All rights reserved.</span>
+      <span>Marcus Lorenzana</span>
+      <span><a href="https://www.reddit.com/r/IronStackApp/" target="_blank" rel="noopener noreferrer" data-i18n="footerCommunity">Reddit Community</a></span>
+      <span><a href="../support/" data-i18n="footerSupport">Support</a></span>
+      <span><a href="mailto:info@buildwithzana.com">info@buildwithzana.com</a></span>
+      <span><a href="../privacy-policy/" data-i18n="footerPrivacy">Privacy Policy</a></span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = "ironstack-language";
+      const translations = {
+  "en": {
+    "pageTitle": "IronStack Fitness Guidance & Safety",
+    "logoAlt": "IronStack logo",
+    "backHome": "Back to home",
+    "navCommunity": "Community",
+    "navSupport": "Support",
+    "guidanceTitle": "Fitness guidance & safety",
+    "guidanceSubtitle": "Understand the limits of training suggestions and stay in control of your workouts.",
+    "lastUpdated": "Last updated: December 19, 2026",
+    "scopeTitle": "General fitness information",
+    "scopeBody": "IronStack provides workout logging tools and general fitness information. This includes exercise information, saved and AI-generated routines, Training Insights, strength estimates, and optional set targets. These features do not provide medical advice, diagnosis or treatment, or replace individualized guidance from a qualified health or fitness professional.",
+    "limitsTitle": "Suggestions and estimates have limits",
+    "limitsBody": "Suggestions depend on your recorded data and may be incomplete, inaccurate or unsuitable for your situation. Logged performance and estimated strength do not establish what you can safely lift today. The app cannot observe your technique or assess your fatigue, injuries, health conditions or readiness. Even when you provide preferences or limitations, use your own judgment and appropriate professional guidance.",
+    "controlTitle": "You choose what to apply",
+    "controlBody": "Training suggestions are optional. Review each proposed change, and accept, modify or decline it based on your ability, current condition and goals. Do not treat a personal record, plateau observation, or suggested load or repetition target as an instruction to push through pain or override professional advice.",
+    "safetyTitle": "Exercise involves risk",
+    "safetyBody": "Physical activity can cause injury. Choose movements, loads and repetitions appropriate to your ability and current condition. Stop if you experience pain or concerning symptoms, and seek appropriate professional advice. If you have a health concern or are unsure what is suitable, consult a qualified professional before changing your training.",
+    "resultsTitle": "No guaranteed outcome",
+    "resultsBody": "IronStack does not guarantee the accuracy or suitability of a particular suggestion, progress, performance, or prevention of injury. Progression ideas and numerical estimates are information to review, not promises of results or safety.",
+    "contactTitle": "Questions about the app",
+    "contactBody": "For questions about app behavior or to report a problem with a suggestion, contact support. For personal health or exercise-suitability questions, consult an appropriate professional.",
+    "footerRights": "© 2026 IronStack. All rights reserved.",
+    "footerCommunity": "Reddit Community",
+    "footerSupport": "Support",
+    "footerPrivacy": "Privacy Policy",
+    "footerFitness": "Fitness guidance",
+    "menuToggleAria": "Toggle navigation menu",
+    "toggleLabel": "Español",
+    "toggleAria": "Switch language to Spanish"
+  },
+  "es": {
+    "pageTitle": "IronStack: orientación de entrenamiento y seguridad",
+    "logoAlt": "Logotipo de IronStack",
+    "backHome": "Volver al inicio",
+    "navCommunity": "Comunidad",
+    "navSupport": "Soporte",
+    "guidanceTitle": "Orientación de entrenamiento y seguridad",
+    "guidanceSubtitle": "Conoce los límites de las sugerencias y conserva el control de tus entrenamientos.",
+    "lastUpdated": "Última actualización: 19 de diciembre de 2026",
+    "scopeTitle": "Información general de entrenamiento",
+    "scopeBody": "IronStack ofrece herramientas de registro e información general de entrenamiento. Esto incluye información de ejercicios, rutinas guardadas y generadas con IA, análisis de entrenamiento, estimaciones de fuerza y objetivos opcionales por serie. Estas funciones no ofrecen asesoramiento médico, diagnósticos ni tratamientos, ni sustituyen la orientación individual de un profesional cualificado de la salud o del entrenamiento.",
+    "limitsTitle": "Las sugerencias y estimaciones tienen límites",
+    "limitsBody": "Las sugerencias dependen de tus datos registrados y pueden ser incompletas, inexactas o inadecuadas para tu situación. El rendimiento registrado y la fuerza estimada no determinan lo que puedes levantar con seguridad hoy. La app no puede observar tu técnica ni evaluar tu fatiga, lesiones, estado de salud o preparación. Aunque indiques preferencias o limitaciones, usa tu propio criterio y la orientación profesional adecuada.",
+    "controlTitle": "Tú eliges qué aplicar",
+    "controlBody": "Las sugerencias de entrenamiento son opcionales. Revisa cada cambio propuesto y acéptalo, modifícalo o recházalo según tu capacidad, estado actual y objetivos. No interpretes un récord personal, un posible estancamiento o un objetivo sugerido de carga o repeticiones como una instrucción para continuar con dolor o ignorar la orientación profesional.",
+    "safetyTitle": "El ejercicio conlleva riesgos",
+    "safetyBody": "La actividad física puede causar lesiones. Elige movimientos, cargas y repeticiones adecuados a tu capacidad y estado actual. Detente si sientes dolor o síntomas preocupantes y consulta a un profesional apropiado. Si tienes dudas sobre tu salud o sobre lo que es adecuado, consulta a un profesional cualificado antes de cambiar tu entrenamiento.",
+    "resultsTitle": "Sin garantía de resultados",
+    "resultsBody": "IronStack no garantiza la exactitud ni la idoneidad de una sugerencia concreta, el progreso, el rendimiento ni la prevención de lesiones. Las ideas de progresión y las estimaciones numéricas son información para revisar, no promesas de resultados o seguridad.",
+    "contactTitle": "Preguntas sobre la app",
+    "contactBody": "Para preguntas sobre el funcionamiento de la app o para informar de un problema con una sugerencia, contacta con soporte. Para dudas personales de salud o sobre qué ejercicio es adecuado, consulta a un profesional apropiado.",
+    "footerRights": "© 2026 IronStack. Todos los derechos reservados.",
+    "footerCommunity": "Comunidad en Reddit",
+    "footerSupport": "Soporte",
+    "footerPrivacy": "Aviso de privacidad",
+    "footerFitness": "Orientación de entrenamiento",
+    "menuToggleAria": "Mostrar u ocultar el menú de navegación",
+    "toggleLabel": "English",
+    "toggleAria": "Cambiar idioma a inglés"
+  }
+};
+
+      function getDefaultLanguage() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === "en" || saved === "es") return saved;
+        return (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+      }
+
+      function applyLanguage(lang) {
+        const copy = translations[lang] || translations.en;
+        document.documentElement.lang = lang === "es" ? "es-MX" : "en";
+        document.title = copy.pageTitle;
+        document.querySelectorAll("[data-i18n]").forEach(function (node) {
+          const key = node.getAttribute("data-i18n");
+          if (copy[key]) node.textContent = copy[key];
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach(function (node) {
+          const key = node.getAttribute("data-i18n-alt");
+          if (copy[key]) node.setAttribute("alt", copy[key]);
+        });
+        const toggle = document.getElementById("lang-toggle");
+        if (toggle) {
+          toggle.textContent = copy.toggleLabel;
+          toggle.setAttribute("aria-label", copy.toggleAria);
+          toggle.setAttribute("data-lang", lang);
+        }
+        const menuToggle = document.getElementById("menu-toggle");
+        if (menuToggle && copy.menuToggleAria) {
+          menuToggle.setAttribute("aria-label", copy.menuToggleAria);
+        }
+      }
+
+      const initialLanguage = getDefaultLanguage();
+      applyLanguage(initialLanguage);
+
+      const toggle = document.getElementById("lang-toggle");
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          const current = toggle.getAttribute("data-lang") === "es" ? "es" : "en";
+          const next = current === "en" ? "es" : "en";
+          localStorage.setItem(STORAGE_KEY, next);
+          applyLanguage(next);
+        });
+      }
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const navActions = document.getElementById("nav-actions");
+      const mobileNavQuery = window.matchMedia("(max-width: 720px)");
+
+      function setMenuOpen(isOpen) {
+        if (!menuToggle || !navActions) return;
+        menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        navActions.classList.toggle("is-open", isOpen);
+      }
+
+      if (menuToggle && navActions) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          setMenuOpen(!isOpen);
+        });
+
+        navActions.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            if (mobileNavQuery.matches) setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && mobileNavQuery.matches) setMenuOpen(false);
+        });
+
+        mobileNavQuery.addEventListener("change", function (event) {
+          if (!event.matches) setMenuOpen(false);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
